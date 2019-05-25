@@ -43,10 +43,17 @@ on-message(){
 
 	# Here we get multiple useful variables on one call
 	# Reducing `jq` and other external calls will improve the script speed
-	context=$(echo "$1"| jq -r '.content,.id,(.author|.id),.channel_id,.guild_id')
+	context=$(echo "$1"| jq -r '.id,(.author|.id),.channel_id,.guild_id,(.author|.bot)')
 	mapfile -t context <<< "$context"
-	content=${context[0]}; message=${context[1]}; author=${context[2]}
-	channel=${context[3]}; guild=${context[4]}; bot=${context[5]}
+	message=${context[0]}; author=${context[1]}; channel=${context[2]}
+	guild=${context[3]}; bot=${context[4]}
+
+	# But we will get `content` alone, without -r (raw string) flag
+        # as we want it escaped as a JSON text
+	# Every user input should be escaped, or it can cause security issues
+	content=$(echo "$1" | jq '.content')
+	# And for usage purposes, we need to remove the double quotes around JSON strings
+	content=${content#'"'}; content=${content%'"'}
 
 	# If the message don't start with the prefix -> exit the function
 	# If the message comes from a bot -> exit the function
