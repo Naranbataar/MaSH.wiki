@@ -1,7 +1,7 @@
 Welcome to the MaSH wiki!
 MaSH is an api wrapper for Discord. Here you can find additional information, explanation about some topics, and tutorials
 
-The main objective of this wrapper, is to be the most extensible and universal as possible
+The main objective of this wrapper is to be the most extensible and universal as possible
 
 # Overview
 
@@ -62,7 +62,7 @@ done < <(ws-connect)
 Scripts can wait for gateway events using `ewait {CONDITION} [TIMEOUT]`  
 Every condition is possible, since ewait (and the entire lib) uses `jq`, that is Turing complete  
 
-But it can get a bit advanced to filter some things
+But it can get a bit advanced to filter some things  
 A complex ewait example:  
 ```bash
 EVENT=$(ewait ".t==\"MESSAGE_REACTION_ADD\" and ( .d | .user_id==\"$author\" and .message_id==\"$MSG\" and (.emoji|.name as \$f | [$EMOJIS] | contains([\$f])))" 60)
